@@ -1,8 +1,6 @@
 <div align="center">
   <img src="./logo.png" alt="Obravo" width="260" />
 
-  # Obravo
-
   **Construa mais. Gerencie melhor.**
 
   Gestão de obras, orçamentos e serviços em um só lugar.

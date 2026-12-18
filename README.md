@@ -1,30 +1,96 @@
-# Obravo Web 9.1 — Cloud (prévia técnica)
+# Obravo
 
-Versão baseada no Obravo 9.0. Não usa npm, Expo, APK ou servidor próprio. Publique **todos** os arquivos da pasta na mesma raiz do GitHub Pages. Antes de atualizar, exporte um backup no Obravo 9.0.
+**Gestão de obras e orçamentos, da primeira visita à entrega.**
 
-## Testar sem Firebase
-Abra `index.html` e escolha o modo local. Ele utiliza os mesmos dados locais do 9.0 se a origem do navegador for a mesma. Não utilize dados reais em testes. O modo local não é sincronizado.
+![Versão](https://img.shields.io/badge/versão-9.1.1-Ff6233) ![Plataforma](https://img.shields.io/badge/plataforma-Web%20%7C%20PWA-24272B) ![Status](https://img.shields.io/badge/status-em%20validação-orange)
 
-## Configurar Firebase Web
-1. Abra https://console.firebase.google.com/project/obravo-e9018/settings/general e, em Seus apps, adicione um aplicativo Web (`</>`), chamado Obravo Web. Não é necessário habilitar Firebase Hosting.
-2. A configuração Web fornecida já está no arquivo `firebase-config.js`. Não é necessário editá-lo.
-3. Em Authentication, mantenha E-mail/senha ativado e crie um usuário de teste. Em Settings / Authorized domains, adicione o domínio do GitHub Pages (apenas o hostname, sem caminho) se necessário.
-4. Em Firestore / Regras, confira e publique o conteúdo de `firestore.rules`. Se o projeto tiver outras aplicações, revise as regras existentes antes de substituí-las. As regras preservam os caminhos previstos pela antiga versão Android, e os novos caminhos são exclusivos do UID.
-5. Publique todos os arquivos no GitHub Pages via HTTPS e entre com a conta de teste. Não é necessário criar coleções manualmente.
-6. Para migrar dados antigos, exporte um backup no modo local, entre na conta e importe o arquivo pelas configurações. Isso substitui os dados da conta: faça backup antes e use somente se for a migração pretendida.
+## Sobre o projeto
 
-## Sincronização
-O aplicativo guarda os dados localmente por UID, incluindo rascunhos, e envia um snapshot dividido em partes ao Firestore após alterações. Usa transação com revisão para detectar concorrência. Se outra sessão salvar antes, não sobrescreve automaticamente: exporte os dados locais, atualize da nuvem e concilie manualmente. Não é uma sincronização granular por registro. Evite trabalhar simultaneamente em várias abas com a mesma conta. Não há garantia de disponibilidade absoluta. Há limites de cota e do armazenamento do navegador; fotos podem consumir espaço rapidamente. Não há armazenamento independente de fotos nem backup histórico remoto.
+O **Obravo** é uma aplicação web de gestão desenvolvida para pedreiros autônomos, prestadores de serviços da construção civil e pequenos empreiteiros. Seu objetivo é simplificar a rotina desses profissionais, reunindo orçamentos, clientes, materiais, obras, compromissos e movimentações financeiras em um único lugar.
 
-## PWA
-Em HTTPS, o manifesto e o service worker permitem instalação em navegadores compatíveis e cache dos arquivos locais. Android: menu do Chrome > Instalar aplicativo ou Adicionar à tela inicial. iOS: Safari > Compartilhar > Adicionar à Tela de Início. O login e o primeiro acesso à nuvem exigem conexão. A retomada offline da sessão depende do navegador e do SDK; não está garantida. O cache não inclui o SDK Firebase remoto.
+O projeto nasceu da necessidade de substituir anotações dispersas, planilhas e propostas feitas manualmente por uma ferramenta prática, organizada e acessível pelo computador ou celular. A interface foi pensada para reduzir a digitação, facilitar o preenchimento de informações e permitir que o profissional dedique mais tempo à execução dos serviços.
 
-## Validação antes da entrega
-- Login, recuperação de senha e isolamento entre dois usuários.
-- Cadastro de teste e sincronização em outro aparelho.
-- Desconectar internet após login, alterar dados, reconectar e confirmar sincronização.
-- Conflito entre aparelhos: verificar que não há sobrescrita silenciosa.
-- Exportação/importação de backup, PDF, WhatsApp e instalação da PWA.
-- Conferir cotas do plano Spark. Não ative Storage ou Blaze sem necessidade.
+## Funcionalidades
 
-A configuração Web está incluída. Integração real, confirmação das regras publicadas e testes de autenticação ainda pendentes. Não entregue como versão de produção antes dos testes.
+| Módulo | Recursos |
+| --- | --- |
+| Orçamentos | Propostas rápidas e completas, catálogo integrado, custos, preços, revisões, PDF e compartilhamento pelo WhatsApp. |
+| Clientes | Cadastro, contatos, endereços e histórico comercial. |
+| Catálogo | Materiais e serviços, pesquisa, categorias, custos, preços de venda e seleção de unidades de medida. |
+| Obras | Acompanhamento de projetos, tarefas, diário, fotografias, aditivos, entrega e garantia. |
+| Agenda | Compromissos, calendário, disponibilidade, cronograma e alertas de conflitos. |
+| Financeiro | Despesas, recebimentos, parcelas, recibos e comparação entre custos previstos e realizados. |
+| Visitas técnicas | Levantamento de medidas, registro de condições do ambiente e conversão em orçamento. |
+| Fornecedores | Cadastro, registro e comparação de preços. |
+| Equipe | Controle de ajudantes, diárias e pagamentos vinculados à obra. |
+| Compras | Organização dos materiais necessários para a execução dos serviços. |
+| Simuladores | Estimativas de materiais, mão de obra e composições de serviços. |
+| Documentos | Propostas comerciais, ordens de serviço, relatórios e termos de entrega. |
+| Organização | Pesquisa global, notificações internas, histórico de atividades e lixeira. |
+
+## Diferenciais
+
+- **Rascunhos automáticos:** permite interromper o preenchimento e retomar o trabalho posteriormente, sem efetivar alterações antes da confirmação.
+- **Preenchimento simplificado:** seletores de unidades de medida, opções predefinidas e pesquisa no catálogo reduzem a necessidade de digitação. Serviços podem ser cobrados por valor fechado.
+- **Orçamentos profissionais:** propostas personalizadas com visualização, geração de PDF e opções de compartilhamento.
+- **Interface responsiva:** adaptada para diferentes tamanhos de tela, com temas claro e escuro e navegação dedicada ao celular.
+- **Gestão integrada:** conecta informações comerciais, operacionais e financeiras ao longo do ciclo de uma obra.
+- **Acesso à nuvem:** autenticação e sincronização por conta, com detecção de conflitos entre dispositivos.
+- **PWA:** estrutura para instalação pelo navegador em dispositivos compatíveis.
+
+## Como funciona
+
+1. Cadastre o cliente e registre a visita técnica.
+2. Monte um orçamento rápido ou detalhado utilizando os materiais e serviços do catálogo.
+3. Gere a proposta em PDF e apresente ao cliente.
+4. Após a aprovação, acompanhe a execução da obra, os compromissos e as compras.
+5. Registre pagamentos, despesas e custos da equipe.
+6. Emita os documentos de entrega e acompanhe o resultado financeiro e a garantia.
+
+## Tecnologias
+
+- **HTML5, CSS3 e JavaScript:** interface e lógica da aplicação.
+- **Firebase Authentication:** autenticação por e-mail e senha e recuperação de acesso.
+- **Cloud Firestore:** persistência e sincronização dos dados por usuário.
+- **LocalStorage:** armazenamento local e recuperação de rascunhos.
+- **Geração de PDF:** documentos comerciais produzidos no navegador.
+- **PWA (Progressive Web App):** manifesto, service worker e instalação em navegadores compatíveis.
+- **GitHub Pages:** hospedagem estática, sem necessidade de servidor próprio ou processo de compilação.
+
+## Estrutura do projeto
+
+```text
+Obravo/
+├── index.html          # Interface principal
+├── app.js              # Módulos e regras da aplicação
+├── cloud.js            # Autenticação e sincronização
+├── cloud.css           # Estilos da área de acesso
+├── firebase-config.js  # Configuração pública do Firebase Web
+├── firestore.rules     # Regras de acesso ao banco
+├── login-obra.webp     # Imagem da tela de login
+├── manifest.json       # Configuração da PWA
+├── sw.js               # Service worker
+├── icon-192.png        # Ícone do aplicativo
+├── icon-512.png        # Ícone em alta resolução
+└── README.md           # Documentação
+```
+
+## Acesso e publicação
+
+A aplicação pode ser publicada em hospedagem estática HTTPS, como o GitHub Pages. Todos os arquivos devem permanecer na mesma pasta. Não é necessário instalar dependências ou executar um servidor de aplicação.
+
+O projeto conta com um modo local para demonstrações com dados fictícios. Para utilizar a nuvem, é necessário configurar o Firebase Web, habilitar a autenticação por e-mail e senha, publicar as regras do Firestore e criar as contas autorizadas. Não há cadastro público nesta versão.
+
+## Estado do desenvolvimento
+
+O Obravo encontra-se em fase de validação para uso comercial. Os principais módulos de gestão estão implementados e a integração com o Firebase está preparada no código. A validação real do login, das regras de acesso, da sincronização entre aparelhos e dos backups deve ser concluída antes de utilizar dados de clientes em produção.
+
+A sincronização atual utiliza snapshots divididos em partes, com detecção de conflitos e conciliação manual. O modo local não sincroniza dados; a retomada offline depende do navegador e não é garantida. Fotografias e registros estão sujeitos aos limites de armazenamento. Recomenda-se exportar backups regularmente.
+
+## Visão do projeto
+
+Tornar a gestão de pequenos negócios da construção civil mais acessível, reduzindo a burocracia e oferecendo ao profissional ferramentas para organizar seu trabalho, acompanhar os custos e apresentar propostas com mais clareza.
+
+---
+
+**Obravo — menos burocracia, mais controle sobre cada obra.**

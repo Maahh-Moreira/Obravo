@@ -119,3 +119,18 @@
     justify-content:center;
   }
 }
+
+
+/* v9.1.6 — marca integrada ao bloco de apresentação no desktop */
+@media (min-width:761px){
+  #cloudGate .login-layout{grid-template-rows:1fr auto}
+  #cloudGate .login-header{display:none!important}
+  #cloudGate .login-intro .login-brand-inline{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:0 0 26px;font-size:27px;font-weight:850;letter-spacing:-1.5px;line-height:1;color:#282725}
+  #cloudGate .login-intro .login-brand-inline img{display:block;width:38px;height:38px;object-fit:contain;border-radius:10px}
+  #cloudGate .login-intro .login-brand-inline b{color:var(--login-accent)}
+  #cloudGate .login-kicker{margin-bottom:16px}
+}
+@media (max-width:760px){
+  #cloudGate .login-intro .login-brand-inline{display:none!important}
+  #cloudGate .login-header{display:flex!important}
+}

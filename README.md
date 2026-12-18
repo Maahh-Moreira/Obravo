@@ -2,7 +2,7 @@
 
 **Gestão de obras e orçamentos, da primeira visita à entrega.**
 
-![Versão](https://img.shields.io/badge/versão-9.1.1-Ff6233) ![Plataforma](https://img.shields.io/badge/plataforma-Web%20%7C%20PWA-24272B) ![Status](https://img.shields.io/badge/status-em%20validação-orange)
+![Versão](https://img.shields.io/badge/versão-9.1.2-Ff6233) ![Plataforma](https://img.shields.io/badge/plataforma-Web%20%7C%20PWA-24272B) ![Status](https://img.shields.io/badge/status-em%20validação-orange)
 
 ## Sobre o projeto
 
@@ -33,7 +33,7 @@ O projeto nasceu da necessidade de substituir anotações dispersas, planilhas e
 - **Rascunhos automáticos:** permite interromper o preenchimento e retomar o trabalho posteriormente, sem efetivar alterações antes da confirmação.
 - **Preenchimento simplificado:** seletores de unidades de medida, opções predefinidas e pesquisa no catálogo reduzem a necessidade de digitação. Serviços podem ser cobrados por valor fechado.
 - **Orçamentos profissionais:** propostas personalizadas com visualização, geração de PDF e opções de compartilhamento.
-- **Interface responsiva:** adaptada para diferentes tamanhos de tela, com temas claro e escuro e navegação dedicada ao celular.
+- **Interface responsiva:** adaptada para diferentes tamanhos de tela, com tema claro e fixo na tela de acesso, temas claro e escuro na área de gestão e navegação dedicada ao celular.
 - **Gestão integrada:** conecta informações comerciais, operacionais e financeiras ao longo do ciclo de uma obra.
 - **Acesso à nuvem:** autenticação e sincronização por conta, com detecção de conflitos entre dispositivos.
 - **PWA:** estrutura para instalação pelo navegador em dispositivos compatíveis.
@@ -50,7 +50,7 @@ O projeto nasceu da necessidade de substituir anotações dispersas, planilhas e
 ## Tecnologias
 
 - **HTML5, CSS3 e JavaScript:** interface e lógica da aplicação.
-- **Firebase Authentication:** autenticação por e-mail e senha e recuperação de acesso.
+- **Firebase Authentication:** autenticação por e-mail e senha e recuperação de acesso. A tela de login usa identidade visual clara fixa, com imagem de obra em PNG/WebP transparente e composição responsiva.
 - **Cloud Firestore:** persistência e sincronização dos dados por usuário.
 - **LocalStorage:** armazenamento local e recuperação de rascunhos.
 - **Geração de PDF:** documentos comerciais produzidos no navegador.

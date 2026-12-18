@@ -101,3 +101,21 @@
   #cloudGate .login-brand{font-size:22px}
   #cloudGate .login-brand img{width:30px;height:30px}
 }
+
+/* v9.1.5 — alinhar a marca com a coluna de conteúdo no desktop */
+@media (min-width:761px){
+  #cloudGate .login-header{
+    width:min(68vw,1040px);
+    margin:0 0 0 auto;
+    padding-left:clamp(0px,1vw,16px);
+    justify-content:flex-start;
+  }
+}
+@media (max-width:760px){
+  #cloudGate .login-header{
+    width:min(100%,420px);
+    margin:0 auto;
+    padding-left:0;
+    justify-content:center;
+  }
+}

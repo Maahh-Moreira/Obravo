@@ -83,3 +83,21 @@
   #cloudGate form>label{margin-top:9px}
   #cloudGate .login-divider{margin:9px 0}
 }
+
+/* v9.1.4 — restaurar marca no acesso, inclusive em mobile */
+#cloudGate .login-header{display:flex;justify-content:flex-start;align-items:center;min-height:46px}
+#cloudGate .login-brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:27px;letter-spacing:-1.5px;line-height:1;color:#282725}
+#cloudGate .login-brand img{display:block;width:38px;height:38px;object-fit:contain;border-radius:10px}
+#cloudGate .login-brand b{color:var(--login-accent)}
+@media(max-width:760px){
+  #cloudGate .login-layout{justify-content:center;gap:18px}
+  #cloudGate .login-header{display:flex!important;width:min(100%,420px);min-height:38px;margin:0 auto;justify-content:center}
+  #cloudGate .login-brand{font-size:25px;gap:9px}
+  #cloudGate .login-brand img{width:34px;height:34px}
+}
+@media(max-height:600px) and (max-width:760px){
+  #cloudGate .login-layout{gap:10px}
+  #cloudGate .login-header{min-height:32px}
+  #cloudGate .login-brand{font-size:22px}
+  #cloudGate .login-brand img{width:30px;height:30px}
+}
